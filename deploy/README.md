@@ -8,10 +8,10 @@ The supplied HTTPS configuration enables a preview username/password prompt. Thi
 
 ## 1. Publish the Git repository
 
-The local repository uses the `main` branch. Create an empty remote repository on your preferred Git host, then run locally, replacing the URL:
+The repository is `git@github.com:Vad1k4or7e/rpc_law.git` and uses the `main` branch. For a fresh local checkout without a remote, configure it with:
 
 ```bash
-git remote add origin YOUR_GIT_REMOTE_URL
+git remote add origin git@github.com:Vad1k4or7e/rpc_law.git
 git push -u origin main
 ```
 
@@ -26,7 +26,7 @@ sudo apt update
 sudo apt install git python3 python3-venv nginx certbot apache2-utils sqlite3 curl
 sudo useradd --system --user-group --home-dir /nonexistent --shell /usr/sbin/nologin prc_law
 sudo install -d -o "$USER" -g prc_law -m 2750 /srv/prc_law
-git clone YOUR_GIT_REMOTE_URL /srv/prc_law
+git clone git@github.com:Vad1k4or7e/rpc_law.git /srv/prc_law
 cd /srv/prc_law
 python3 -m venv .venv
 .venv/bin/python -m pip install -r deploy/requirements.txt
