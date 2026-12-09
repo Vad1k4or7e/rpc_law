@@ -1,0 +1,83 @@
+<section class="section section-soft management-section" id="management">
+    <div class="wrap">
+
+        <div class="section-head">
+            <div class="kicker">Команда компании</div>
+                <h2>Руководство и специалисты</h2>
+                <p>Профессиональная команда, объединяющая юридическую практику, сопровождение клиентов и работу с документами. Знакомьтесь с руководителем и специалистами компании.</p>
+            </div>
+
+            <div class="team-grid">
+                <article class="team-card team-card-director">
+                    <img class="team-photo" src="{{ url_for('static', filename='media/team-1.jpg') }}" alt="Армонайтите Юрате Артурасовна" loading="lazy">
+                    <div class="team-card-body"><span class="team-role">Руководство</span><h3>Армонайтите Юрате Артурасовна</h3><p>Юрист. Директор ООО «Региональная правовая компания», председатель палаты правозащитных организаций Гражданской ассамблеи Красноярского края.</p></div>
+                </article>
+                <article class="team-card">
+                    <img class="team-photo" src="{{ url_for('static', filename='media/team-4.jpg') }}" alt="Филистович Софья Александровна" loading="lazy">
+                    <div class="team-card-body"><span class="team-role">Специалист</span><h3>Филистович Софья Александровна</h3><p>Юрист. Заместитель директора.</p></div>
+                </article>
+                <article class="team-card">
+                    <img class="team-photo" src="{{ url_for('static', filename='media/team-2.jpg') }}" alt="Ульянова Людмила Николаевна" loading="lazy">
+                    <div class="team-card-body"><span class="team-role">Специалист</span><h3>Ульянова Людмила Николаевна</h3><p>Юрист. Специалист по делопроизводству.</p></div>
+                </article>
+                <article class="team-card">
+                    <img class="team-photo" src="{{ url_for('static', filename='media/team-3.jpg') }}" alt="Клименко Вячеслав Юрьевич" loading="lazy">
+                    <div class="team-card-body"><span class="team-role">Специалист</span><h3>Клименко Вячеслав Юрьевич</h3><p>Юрист. Заместитель директора.</p></div>
+                </article>
+            </div>
+
+            <details class="director-folder">
+                <summary>
+                    <span class="folder-symbol" aria-hidden="true">▰</span>
+                    <span class="folder-name">Документы директора Армонайтите Ю.А.</span>
+                    <span class="folder-count">5 материалов</span>
+                    <span class="folder-action"><span class="folder-action-open">Показать</span><span class="folder-action-close">Скрыть</span></span>
+                </summary>
+
+                <div class="director-gallery" id="director-gallery" data-gallery-preview>
+                    <a class="director-document" href="{{ url_for('static', filename='media/director/source-photo-1.jpg') }}" target="_blank" rel="noopener">
+                        <img src="{{ url_for('static', filename='media/director/source-photo-1.jpg') }}" alt="Благodарность Губернатора Красноярского края, май 2024 года" loading="lazy">
+                        <span class="document-title">Благodарность Губернатора Красноярского края</span><span class="document-date">Май 2024 года</span>
+                    </a>
+                    <a class="director-document" href="{{ url_for('static', filename='media/director/source-photo-3.jpg') }}" target="_blank" rel="noopener">
+                        <img src="{{ url_for('static', filename='media/director/source-photo-3.jpg') }}" alt="Благодарственное письмо администрации Свердловского района, декабрь 2019 года" loading="lazy">
+                        <span class="document-title">Администрация Свердловского района</span><span class="document-date">Декабрь 2019 года</span>
+                    </a>
+                    <a class="director-document" href="{{ url_for('static', filename='media/director/source-photo-5.jpg') }}" target="_blank" rel="noopener">
+                        <img src="{{ url_for('static', filename='media/director/source-photo-5.jpg') }}" alt="Благодарственное письмо Общественной палаты города Красноярска, 16 декабря 2021 года" loading="lazy">
+                        <span class="document-title">Общественная палата города Красноярска</span><span class="document-date">16 декабря 2021 года</span>
+                    </a>
+                    <a class="director-document" href="{{ url_for('static', filename='media/director/source-photo-7.jpg') }}" target="_blank" rel="noopener">
+                        <img src="{{ url_for('static', filename='media/director/source-photo-7.jpg') }}" alt="Благодарственное письмо Общественной палаты Красноярского края, 2024 год" loading="lazy">
+                        <span class="document-title">Общественная палата Красноярского края</span><span class="document-date">2024 год</span>
+                    </a>
+                    <a class="director-document" href="{{ url_for('static', filename='media/director/source-photo-10.jpg') }}" target="_blank" rel="noopener">
+                        <img src="{{ url_for('static', filename='media/director/source-photo-10.jpg') }}" alt="Информационная карточка Армонайтите Юрате Артурасовны" loading="lazy">
+                        <span class="document-title">Информационная карточка</span><span class="document-date">Фото и сведения об общественной деятельности</span>
+                    </a>
+                </div>
+
+                <button class="btn btn-gold folder-more" type="button" aria-controls="director-gallery" hidden>Показать ещё</button>
+                <p class="folder-note">Изображения открываются в полном размере по нажатию.</p>
+        </details>
+
+        <details class="director-folder">
+            <summary>
+                <span class="folder-symbol" aria-hidden="true">▰</span>
+                <span class="folder-name">Документы зам директора Клименко В.Ю.</span>
+                <span class="folder-count">13 материалов</span>
+                <span class="folder-action"><span class="folder-action-open">Показать</span><span class="folder-action-close">Скрыть</span></span>
+            </summary>
+            <div class="director-gallery" id="security-director-gallery" data-gallery-preview>
+                {% for number in range(1, 14) %}
+                <a class="director-document" href="{{ url_for('static', filename='media/security-director/source_' ~ number ~ '.jpg') }}" target="_blank" rel="noopener">
+                    <img src="{{ url_for('static', filename='media/security-director/source_' ~ number ~ '.jpg') }}" alt="Документ Клименко В.Ю. №{{ number }}" loading="lazy">
+                    <span class="document-title">Документ №{{ number }}</span>
+                </a>
+                {% endfor %}
+            </div>
+            <button class="btn btn-gold folder-more" type="button" aria-controls="security-director-gallery" hidden>Показать ещё</button>
+            <p class="folder-note">Изображения открываются в полном размере по нажатию.</p>
+        </details>
+    </div>
+</section>

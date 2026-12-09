@@ -1,0 +1,266 @@
+:root {
+    /* Surfaces and contrasting text */
+    --bg: #ffffff;
+    --bg-soft: #f5f7fa;
+    --text: #172437;
+    --border: #dfe5ec;
+    --border-input: #8491a2;
+
+    /* Buttons, links and focus */
+    --primary: rgba(11,23,39,.9);
+    --primary-hover: #12243a;
+    --on-primary: #dbe3ee;
+    --accent: #c9a96e;
+    --accent-text: #795a28;
+    --accent-strong: #5d431d;
+
+    --font-family-body: Arial, sans-serif;
+    --font-size-body: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body);
+    color: var(--text);
+    background: var(--bg-soft);
+}
+
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+header {
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 20px;
+}
+
+a {
+    color: var(--accent-text);
+}
+
+article,.login {
+    background: var(--bg);
+    padding: 24px;
+    margin: 24px 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.login {
+    width: 100%;
+}
+
+.admin-login main {
+    max-width: 460px;
+    margin: clamp(24px, 8vh, 80px) auto;
+}
+
+.admin-login header {
+    text-align: center;
+}
+
+.admin-login h1 {
+    font-size: 26px;
+    margin: 20px 0 0;
+}
+
+.login button {
+    width: 100%;
+    margin-top: 24px;
+}
+
+.notice {
+    padding: 12px 16px;
+    border: 1px solid var(--border-input);
+    border-radius: 5px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+input,select,button {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid var(--border-input);
+    background: var(--bg);
+    color: var(--text);
+    border-radius: 5px;
+}
+
+label {
+    display: block;
+    margin: 15px 0;
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+}
+
+button {
+    background: var(--primary);
+    color: var(--on-primary);
+    cursor: pointer;
+}
+
+.message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.submission-context {
+    padding: 16px 0;
+    border-top: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.submission-context summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.submission-context dl {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
+    gap: 8px 16px;
+}
+
+.submission-context dt {
+    font-weight: 600;
+}
+
+.submission-context dd {
+    margin: 0;
+}
+
+@media (max-width: 540px) {
+    .submission-context dl { grid-template-columns: 1fr; }
+    .submission-context dd { margin-bottom: 8px; }
+}
+
+nav {
+    margin-top: 20px;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+.enquiry-card {
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+.enquiry-heading, .enquiry-status, .dialog-actions, .inbox-pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.enquiry-heading {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.enquiry-heading h2 {
+    margin: 0;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.enquiry-card h3, .enquiry-card p {
+    margin: 8px 0;
+}
+
+.enquiry-card h3 { font-size: 15px; }
+.enquiry-meta, .enquiry-delivery { font-size: 13px; }
+.enquiry-card .message { font-size: 14px; line-height: 1.5; }
+.enquiry-card .submission-context { padding: 10px 0; font-size: 13px; }
+.enquiry-status label { margin: 0; font-size: 13px; }
+.enquiry-status select, .enquiry-status button { padding: 7px 10px; font-size: 14px; }
+
+button.delete-enquiry {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-color: #b42318;
+    color: #b42318;
+    background: var(--bg);
+    font-size: 28px;
+    line-height: 1;
+}
+
+button.delete-enquiry:hover, button.confirm-delete {
+    background: #b42318;
+    border-color: #b42318;
+    color: #fff;
+}
+
+button.confirm-delete:hover { background: #8f1c13; }
+button:disabled { opacity: .6; cursor: wait; }
+
+#delete-dialog {
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100vh - 32px);
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+}
+
+#delete-dialog::backdrop { background: rgb(0 0 0 / 55%); }
+#delete-dialog h2 { margin-top: 0; }
+#delete-description { line-height: 1.5; }
+.dialog-actions { justify-content: flex-end; margin-top: 24px; }
+#delete-error { border-left: 3px solid #b42318; padding-left: 12px; }
+
+.inbox-pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.inbox-pagination a[aria-current="page"] {
+    background: var(--primary);
+    color: var(--on-primary);
+}
+
+/* Interactive states */
+a:hover {
+    color: var(--accent-text);
+}
+a:active,
+a[aria-current="page"] {
+    color: var(--accent-strong);
+}
+button:hover {
+    background: var(--primary-hover);
+}
+button:active {
+    background: var(--primary);
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+}

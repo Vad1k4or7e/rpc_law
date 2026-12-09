@@ -1,0 +1,25 @@
+[Unit]
+Description=prc_law Gunicorn application
+After=network.target
+
+[Service]
+Type=simple
+User=prc_law
+Group=prc_law
+WorkingDirectory=/srv/prc_law
+# python-dotenv reads /srv/prc_law/.env; do not shell-source that file.
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/srv/prc_law/.venv/bin/gunicorn --config /srv/prc_law/deploy/gunicorn.conf.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=100
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/prc_law/instance
+
+[Install]
+WantedBy=multi-user.target

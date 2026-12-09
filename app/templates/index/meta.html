@@ -1,0 +1,11 @@
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        {% include 'partials/favicons.html' %}
+        <title>{{ page_title | default('Региональная правовая компания — юридическая защита бизнеса в Красноярске') }}</title>
+        <meta name="description" content="{{ page_description | default('Юридическое сопровождение бизнеса в Красноярске: договоры, переговоры, судебные споры, банкротство организаций и абонентское обслуживание.') }}">
+        {% if config.SITE_URL and request.endpoint in ('main.index', 'main.privacy', 'main.consent') %}
+        <link rel="canonical" href="{{ config.SITE_URL }}{{ url_for(request.endpoint) }}">
+        {% endif %}
+        <meta property="og:title" content="Региональная правовая компания">
+        <meta property="og:description" content="Юридическая защита интересов вашего бизнеса. Красноярск, ул. Урицкого, 117, офис 411.">
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">

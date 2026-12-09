@@ -1,0 +1,53 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+!*.env.example
+.htpasswd*
+*.htpasswd
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local data, logs, backups and runtimes
+instance/
+backups/
+logs/
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.mmdb
+.venv/
+venv/
+tools/python/
+.tools/
+
+# Generated Python, test and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Editor and temporary files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.part
+*.bak
+*.swp
+*~

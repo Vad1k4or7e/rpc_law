@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru" data-theme="{{ theme_preference }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'partials/favicons.html' %}
+    <title>{% block title %}Панель администратора{% endblock %} — Региональная правовая компания</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+</head>
+<body class="{% block body_class %}admin-panel{% endblock %}">
+    <main>
+        <header>
+            <a href="{{ url_for('main.index') }}">Региональная правовая компания</a>
+            <h1>{% block heading %}Панель администратора{% endblock %}</h1>
+            {% if session.get('admin') %}
+            <form method="post" action="{{ url_for('admin.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Выйти</button>
+            </form>
+            {% endif %}
+        </header>
+        {% for message in get_flashed_messages() %}
+        <p class="notice" role="alert">{{ message }}</p>
+        {% endfor %}
+        {% block content %}{% endblock %}
+    </main>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

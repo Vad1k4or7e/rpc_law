@@ -1,0 +1,33 @@
+{% if item.submission %}
+{% set info = item.submission.data %}
+<details class="submission-context">
+    <summary>Источник обращения и проверка спама{% if info.spam_signals %} — есть сигналы для проверки{% endif %}</summary>
+    <dl>
+        <dt>IP посетителя</dt><dd>{{ info.ip or 'Не определён' }}</dd>
+        <dt>Источник IP</dt><dd>{{ 'Доверенный прокси Nginx' if info.ip_source == 'forwarded' else 'Прямое подключение' }}</dd>
+        <dt>Местоположение по IP</dt>
+        <dd>
+            {% if info.location.status == 'found' %}
+            {{ [info.location.country, info.location.region, info.location.city] | reject('equalto', '') | join(', ') }} — приблизительно.
+            <a href="https://db-ip.com" target="_blank" rel="noopener">IP Geolocation by DB-IP</a>
+            {% elif info.location.status == 'private_or_reserved' %}
+            Локальный или служебный адрес — геолокация недоступна.
+            {% elif info.location.status == 'database_missing' %}
+            Локальная база геолокации ещё не установлена.
+            {% else %}
+            Не определено.
+            {% endif %}
+        </dd>
+        <dt>Браузер / User-Agent</dt><dd>{{ info.user_agent or 'Не указан' }}</dd>
+        <dt>Язык браузера</dt><dd>{{ info.language or 'Не указан' }}</dd>
+        <dt>Страница-источник</dt><dd>{{ info.referrer or 'Не передана' }}</dd>
+        <dt>Cloudflare Turnstile</dt><dd>{{ 'Проверка пройдена' if info.turnstile == 'passed' else 'Не настроен' }}</dd>
+    </dl>
+    {% if info.spam_signals %}
+    <p>Сигналы для ручной проверки; это не доказательство спама:</p>
+    <ul>{% for signal in info.spam_signals %}<li>{{ signal_labels.get(signal, signal) }}</li>{% endfor %}</ul>
+    {% else %}
+    <p>Эвристических признаков спама не обнаружено. Это не подтверждает личность отправителя.</p>
+    {% endif %}
+</details>
+{% endif %}

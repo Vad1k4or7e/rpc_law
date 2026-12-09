@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" data-theme="{{ theme_preference }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include 'partials/favicons.html' %}
+    <title>{{ code }} — {{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/errors.css') }}">
+</head>
+<body>
+    <main class="error-page">
+        <a class="error-brand" href="{{ url_for('main.index') }}">Региональная правовая компания</a>
+        <section class="error-card" aria-labelledby="error-title">
+        {% block error_content %}
+        <p class="error-code">{{ code }}</p>
+        <h1 id="error-title">{{ title }}</h1>
+        {% block description %}<p>{{ message }}</p>{% endblock %}
+        <a class="btn btn-primary" href="{{ url_for('main.index') }}">На главную</a>
+        {% if request.path.startswith('/admin/') %}
+        <a class="text-link" href="{{ url_for('admin.inbox') }}">В панель администратора</a>
+        {% endif %}
+        {% endblock %}
+        </section>
+    </main>
+</body>
+</html>

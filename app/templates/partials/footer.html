@@ -1,0 +1,45 @@
+<footer class="footer">
+    <div class="wrap">
+
+        <div class="footer-top">
+            <a class="brand" href="{{ url_for('main.index') }}#top" aria-label="Региональная правовая компания — главная">
+                <div class="brandmark">РПК</div>
+                <div class="brandname">РЕГИОНАЛЬНАЯ<br>ПРАВОВАЯ КОМПАНИЯ<small>ПРАВО · БИЗНЕС · ЗАЩИТА</small></div>
+            </a>
+            <nav class="footer-nav" aria-label="Навигация в подвале">
+                <h2 class="footer-heading">Компания</h2>
+                <a href="{{ url_for('main.index') }}#services">Услуги</a>
+                <a href="{{ url_for('main.index') }}#management">Руководство и специалисты</a>
+                <a href="{{ url_for('main.index') }}#subscription">Абонентское обслуживание</a>
+            </nav>
+            <div class="footer-contacts">
+                <h2 class="footer-heading">Контакты</h2>
+                <a class="footer-phone" href="tel:+79029902828">8 902 990-28-28</a>
+                <a href="tel:+73912422828">8 (391) 242-28-28</a>
+                <address>Красноярск, ул. Урицкого, 117,<br>офис 411</address>
+                <a class="footer-request" href="{{ url_for('main.index') }}#request">Оставить обращение ↗</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-legal">
+                <a href="{{ url_for('main.privacy') }}">Политика обработки персональных данных</a>
+                <span>© <span id="year">2026</span> ООО «Региональная правовая компания»</span>
+                <span class="footer-registration"><span>ОГРН 1172468027786</span><span>ИНН 2466181405</span><span>КПП 246601001</span></span>
+            </div>
+            <p class="developer-credit">Разработка сайта — Вэб-студия
+                <a href="https://noshoesstudio.com/ru/" target="_blank" rel="noopener"><strong>nO shOes</strong></a>
+                <br>Версия сайта v.1.01
+            </p>
+        </div>
+        <p class="disclaimer">
+            Информация на сайте носит ознакомительный характер и не является юридическим заключением по конкретному делу.
+            Результат зависит от обстоятельств, документов и применимого законодательства.
+        </p>
+    </div>
+</footer>
+
+<div class="floating">
+    <a class="float-btn dark" href="tel:+79029902828" aria-label="Позвонить по телефону">☎</a>
+    <a class="float-btn" href="{{ url_for('main.index') }}#request" aria-label="Оставить обращение">↗</a>
+</div>

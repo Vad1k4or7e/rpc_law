@@ -1,0 +1,69 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}Обращения{% endblock %}
+{% block heading %}Обращения{% endblock %}
+
+{% block content %}
+<nav aria-label="Фильтр обращений">
+    <a href="{{ url_for('admin.inbox') }}">Все</a> ·
+    <a href="{{ url_for('admin.inbox', status='new') }}">Новые</a> ·
+    <a href="{{ url_for('admin.inbox', status='in_progress') }}">В работе</a> ·
+    <a href="{{ url_for('admin.inbox', status='closed') }}">Закрытые</a>
+</nav>
+<p id="inbox-total">Всего: {{ pagination.total }}</p>
+{% for item in pagination.items %}
+<article class="enquiry-card">
+    <div class="enquiry-heading">
+        <h2>№{{ item.id }} · {{ item.name }}</h2>
+        <button class="delete-enquiry" type="button" data-delete-url="{{ url_for('admin.delete_message', message_id=item.id) }}" data-message-id="{{ item.id }}" aria-label="Удалить обращение №{{ item.id }}">×</button>
+    </div>
+    <p class="enquiry-meta"><time>{{ item.created_at.strftime('%d.%m.%Y %H:%M') }} UTC</time> · <a href="tel:{{ item.phone }}">{{ item.phone }}</a>{% if item.company %} · {{ item.company }}{% endif %}</p>
+    {% if item.topic %}<h3>{{ item.topic }}</h3>{% endif %}
+    <p class="message">{{ item.message }}</p>
+    {% include 'admin/submission.html' %}
+    <p class="enquiry-delivery">Telegram: {{ 'Отправлено' if item.telegram_sent else 'Ожидает отправки' }} · Почта: {{ 'Отправлено' if item.email_sent else 'Ожидает отправки' }}</p>
+    <form class="enquiry-status" method="post" action="{{ url_for('admin.update_status', message_id=item.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="status-{{ item.id }}">Статус</label>
+        <select id="status-{{ item.id }}" name="status">
+            {% for value, label in [('new','Новое'),('in_progress','В работе'),('closed','Закрыто')] %}
+            <option value="{{ value }}"{% if item.status == value %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Сохранить</button>
+    </form>
+</article>
+{% else %}
+<p>Обращений пока нет.</p>
+{% endfor %}
+{% if pagination.pages > 1 %}
+<nav class="inbox-pagination" aria-label="Страницы обращений">
+    {% if pagination.has_prev %}
+    <a href="{{ url_for('admin.inbox', page=pagination.prev_num, status=request.args.get('status', '')) }}">Предыдущая</a>
+    {% endif %}
+    {% for page in pagination.iter_pages() %}
+        {% if page %}
+        <a href="{{ url_for('admin.inbox', page=page, status=request.args.get('status', '')) }}"{% if page == pagination.page %} aria-current="page"{% endif %}>{{ page }}</a>
+        {% else %}<span>…</span>{% endif %}
+    {% endfor %}
+    {% if pagination.has_next %}
+    <a href="{{ url_for('admin.inbox', page=pagination.next_num, status=request.args.get('status', '')) }}">Следующая</a>
+    {% endif %}
+</nav>
+{% endif %}
+<dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form id="delete-form" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="confirm" value="yes">
+        <h2 id="delete-title">Удалить обращение?</h2>
+        <p id="delete-description">Вы уверены? Обращение и его технические данные будут удалены без возможности восстановления.</p>
+        <p id="delete-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+            <button type="button" data-cancel-delete autofocus>Отмена</button>
+            <button class="confirm-delete" type="submit">Да, удалить</button>
+        </div>
+    </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>{% endblock %}

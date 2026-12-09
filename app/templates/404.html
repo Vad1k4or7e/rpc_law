@@ -1,0 +1,19 @@
+{% extends 'error.html' %}
+
+{% block error_content %}
+<p class="error-code" aria-hidden="true">404</p>
+<p class="kicker">Страница не найдена</p>
+<h1 id="error-title">Кажется, вы свернули<br>не по тому адресу</h1>
+<p class="error-description">Этой страницы нет или её адрес изменился. Вернитесь на главную — поможем найти нужное направление юридической помощи.</p>
+<div class="error-actions">
+    <a class="btn btn-primary" href="{{ url_for('main.index') }}">На главную <span aria-hidden="true">↗</span></a>
+    <a class="error-link" href="{{ url_for('main.index') }}#contacts">Связаться с нами</a>
+</div>
+<nav class="error-navigation" aria-label="Полезные страницы">
+    <a href="{{ url_for('main.index') }}#services">Юридические услуги</a>
+    <a href="{{ url_for('main.index') }}#about">О компании</a>
+    {% if request.path.startswith('/admin/') %}
+    <a href="{{ url_for('admin.inbox') }}">Панель администратора</a>
+    {% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,23 @@
+{
+  "name": "Региональная правовая компания",
+  "short_name": "РПК",
+  "lang": "ru",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "theme_color": "#0b1727",
+  "icons": [
+    {
+      "src": "android-chrome-192x192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "android-chrome-512x512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

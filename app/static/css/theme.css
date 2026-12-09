@@ -1,0 +1,32 @@
+:root {
+    color-scheme: light;
+}
+
+/* Explicit choices override the browser preference, including before JS runs. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #172437;
+    --bg-soft: #101b2b;
+    --text: #eef2f7;
+    --text-muted: #b4c0cf;
+    --border: #3c4c61;
+    --border-input: #8491a2;
+    --accent-text: #d8bb83;
+    --accent-strong: #ecd5ac;
+    --accent-soft: #352d22;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        color-scheme: dark;
+        --bg: #172437;
+        --bg-soft: #101b2b;
+        --text: #eef2f7;
+        --text-muted: #b4c0cf;
+        --border: #3c4c61;
+        --border-input: #8491a2;
+        --accent-text: #d8bb83;
+        --accent-strong: #ecd5ac;
+        --accent-soft: #352d22;
+    }
+}
