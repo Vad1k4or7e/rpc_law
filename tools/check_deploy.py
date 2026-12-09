@@ -1,5 +1,6 @@
 """Offline consistency checks; does not replace nginx -t or Gunicorn --check-config."""
 from configparser import ConfigParser
+import argparse
 from pathlib import Path
 import re
 import runpy
@@ -16,8 +17,11 @@ from app.config import configure_app
 
 
 def main():
-    settings = runpy.run_path(str(ROOT / 'deploy/gunicorn.conf.py'))
-    example = dotenv_values(ROOT / 'deploy/prc_law.env.example')
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--directory', type=Path, default=ROOT / 'deploy')
+    directory = parser.parse_args().directory
+    settings = runpy.run_path(str(directory / 'gunicorn.conf.py'))
+    example = dotenv_values(directory / 'prc_law.env.example')
     configured = Flask(__name__)
     configure_app(configured, {'SITE_URL': example['SITE_URL']})
     domain = urlsplit(configured.config['SITE_URL']).hostname
@@ -28,22 +32,22 @@ def main():
         assert not example[name], f'{name} must remain blank in the production template'
 
     service = ConfigParser(interpolation=None, strict=False)
-    service.read(ROOT / 'deploy/prc_law.service')
-    assert service['Service']['WorkingDirectory'] == '/srv/prc_law'
-    assert service['Service']['ReadWritePaths'] == '/srv/prc_law/instance'
-    assert example['DATABASE_URL'].startswith('sqlite:////srv/prc_law/instance/')
-    assert settings['bind'] == '127.0.0.1:8000'
+    service.read(directory / 'prc_law.service')
+    app_dir = service['Service']['WorkingDirectory']
+    assert service['Service']['ReadWritePaths'] == f'{app_dir}/instance'
+    assert example['DATABASE_URL'].startswith(f'sqlite:///{app_dir}/instance/')
+    assert re.fullmatch(r'127\.0\.0\.1:\d+', settings['bind'])
     assert settings['workers'] == 1 or example['RATELIMIT_STORAGE_URI'] != 'memory://'
     assert settings['control_socket_disable'] is True
     assert settings['forwarded_allow_ips'] == '127.0.0.1'
 
-    proxy = (ROOT / 'deploy/nginx-proxy.conf').read_text()
+    proxy = (directory / 'nginx-proxy.conf').read_text()
     assert f'proxy_pass http://{settings["bind"]};' in proxy
     read_timeout = int(re.search(r'proxy_read_timeout (\d+)s;', proxy)[1])
     assert read_timeout > settings['timeout']
     assert 'proxy_next_upstream off;' in proxy
     for name in ('nginx.conf', 'nginx-http.conf'):
-        text = (ROOT / 'deploy' / name).read_text()
+        text = (directory / name).read_text()
         assert text.count('{') == text.count('}'), f'{name}: unbalanced braces'
         assert f'server_name {domain};' in text
     for name in ('requirements.txt', 'gunicorn.conf.py', 'nginx-proxy.conf', 'renew-nginx.sh'):

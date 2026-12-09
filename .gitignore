@@ -27,6 +27,7 @@ logs/
 .venv/
 venv/
 tools/python/
+deploy/local/
 .tools/
 
 # Generated Python, test and build output

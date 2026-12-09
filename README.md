@@ -1,6 +1,6 @@
 # prc_law
 
-Deployment to **право-рпк.рф** uses Gunicorn, systemd and Nginx, with an optional preview login. Follow the [deployment guide](deploy/README.md) for the initial Git clone, server configuration, HTTPS certificates, backups, updates and rollback. The server checkout is `/srv/prc_law`; the local workspace directory name does not affect the application.
+Deployment to **право-рпк.рф** uses a separate Gunicorn service behind the server's existing Nginx, with an optional preview login. Follow the [shared-server deployment guide](deploy/README.md) for a checkout under your existing `websites/prc_law`, its own virtual environment and a free localhost port. `tools/prepare_deploy.py` generates matching configs for your actual path, account and port; no changes to other apps are required.
 
 Flask application based on the supplied Russian HTML. Development identifiers and documentation are English; public pages and administration are Russian.
 
@@ -76,7 +76,8 @@ python -m pytest -q
 python tools/audit.py
 # Linux production environment:
 python -m pip install -r deploy/requirements.txt
-gunicorn --config deploy/gunicorn.conf.py
+# After generating local deployment files as described in deploy/README.md:
+gunicorn --config deploy/local/gunicorn.conf.py
 ```
 
 Use an HTTPS reverse proxy and set `SESSION_COOKIE_SECURE=true`. Do not enable Flask debug in production. Rate limiting uses the direct client address; behind a proxy configure trusted proxy handling for the deployment before relying on per-user limits. For multiple web processes install the Redis limiter extra (`pip install "Flask-Limiter[redis]"`) and set `RATELIMIT_STORAGE_URI=redis://...`.
