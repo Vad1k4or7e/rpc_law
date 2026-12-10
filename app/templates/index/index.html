@@ -23,6 +23,43 @@
 
 {% block scripts %}
 {% if turnstile_site_key %}
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+window.initContactTurnstile = function () {
+    const widget = document.querySelector('#leadform .cf-turnstile');
+    if (widget && widget.dataset.widgetId === undefined) {
+        let pending;
+        const fail = message => {
+            if (pending) pending.reject(new Error(message));
+        };
+        widget.dataset.widgetId = window.turnstile.render(widget, {
+            sitekey: widget.dataset.sitekey,
+            action: 'contact',
+            theme: 'auto',
+            execution: 'execute',
+            appearance: 'execute',
+            callback: token => { if (pending) pending.resolve(token); },
+            'error-callback': code => {
+                fail('Не удалось пройти проверку защиты (код ' + code + '). Проверьте подключение и повторите попытку.');
+            },
+            'expired-callback': () => fail('Проверка защиты истекла. Повторите отправку.'),
+            'timeout-callback': () => fail('Время проверки защиты истекло. Повторите отправку.')
+        });
+        window.verifyContactTurnstile = async function () {
+            let timer;
+            try {
+                return await new Promise((resolve, reject) => {
+                    pending = {resolve, reject};
+                    timer = setTimeout(() => fail('Проверка защиты не завершена. Повторите отправку.'), 60000);
+                    window.turnstile.execute(widget.dataset.widgetId);
+                });
+            } finally {
+                clearTimeout(timer);
+                pending = undefined;
+            }
+        };
+    }
+};
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=initContactTurnstile&amp;render=explicit" async defer></script>
 {% endif %}
 {% endblock %}

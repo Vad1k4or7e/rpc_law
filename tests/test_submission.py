@@ -135,13 +135,25 @@ def test_turnstile_verification(app, monkeypatch):
     assert sent['secret'] == ['private-test']
     row = db.session.scalar(db.select(Enquiry))
     assert row.submission.data['turnstile'] == 'passed'
+    app.config['TURNSTILE_HOSTNAME'] = ''
+    before = verify.call_count
+    assert client.post('/contact', data=data).status_code == 503
+    assert verify.call_count == before
+    app.config['TURNSTILE_HOSTNAME'] = 'право-рпк.рф'
+    response.__enter__.return_value.read.return_value = json.dumps({
+        'success': True, 'action': 'contact',
+        'hostname': 'xn----7sbg7asdede.xn--p1ai'}).encode()
+    assert client.post('/contact', data=data).status_code == 201
+    app.config['TURNSTILE_HOSTNAME'] = 'example.com'
+    response.__enter__.return_value.read.return_value = b'{"success":true,"hostname":"example.com","action":"login"}'
+    assert client.post('/contact', data=data).status_code == 400
     response.__enter__.return_value.read.return_value = b'{"success":false}'
     assert client.post('/contact', data=data).status_code == 400
     response.__enter__.return_value.read.return_value = b'{"success":true,"hostname":"wrong.test","action":"contact"}'
     assert client.post('/contact', data=data).status_code == 400
     verify.side_effect = URLError('offline')
     assert client.post('/contact', data=data).status_code == 503
-    assert db.session.scalar(db.select(db.func.count()).select_from(Enquiry)) == 1
+    assert db.session.scalar(db.select(db.func.count()).select_from(Enquiry)) == 2
 
 
 def test_old_enquiry_and_schema_creation(app):

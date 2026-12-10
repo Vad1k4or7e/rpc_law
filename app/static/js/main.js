@@ -84,7 +84,19 @@ if (leadForm && formStatus && submitButton) {
         formStatus.textContent = 'Отправляем обращение…';
         submitButton.disabled = true;
         try {
-            const response = await fetch(leadForm.action, {method: 'POST', body: new FormData(leadForm)});
+            const widget = leadForm.querySelector('.cf-turnstile');
+            let token;
+            if (widget) {
+                if (!window.verifyContactTurnstile) {
+                    throw new Error('Защита формы ещё не загрузилась. Подождите или проверьте блокировщик рекламы и повторите отправку.');
+                }
+                formStatus.textContent = 'Проверяем защиту от спама…';
+                token = await window.verifyContactTurnstile();
+            }
+            const data = new FormData(leadForm);
+            if (token) data.set('cf-turnstile-response', token);
+            formStatus.textContent = 'Отправляем обращение…';
+            const response = await fetch(leadForm.action, {method: 'POST', body: data});
             const result = await response.json().catch(() => ({ok: false, error: 'Не удалось прочитать ответ сервера.'}));
             const completed = response.ok && typeof result.message === 'string';
             formStatus.className = 'form-status ' + (completed ? 'is-success' : 'is-error');
@@ -92,14 +104,15 @@ if (leadForm && formStatus && submitButton) {
             formStatus.textContent = result.message || result.error || 'Не удалось отправить обращение.';
             // A successful response confirms that the enquiry was saved.
             if (completed) leadForm.reset();
-        } catch {
+        } catch (error) {
             formStatus.className = 'form-status is-error';
             formStatus.setAttribute('role', 'alert');
-            formStatus.textContent = 'Не удалось подтвердить отправку. Свяжитесь с нами по телефону.';
+            formStatus.textContent = error.message || 'Не удалось подтвердить отправку. Свяжитесь с нами по телефону.';
         } finally {
             submitButton.disabled = false;
-            if (window.turnstile && leadForm.querySelector('.cf-turnstile')) {
-                window.turnstile.reset();
+            const widget = leadForm.querySelector('.cf-turnstile');
+            if (window.turnstile && widget?.dataset.widgetId !== undefined) {
+                window.turnstile.reset(widget.dataset.widgetId);
             }
         }
     });

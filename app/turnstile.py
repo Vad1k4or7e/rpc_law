@@ -8,12 +8,23 @@ from flask import current_app, request
 from .submission import client_ip
 
 
+def normalize_hostname(value):
+    if not isinstance(value, str):
+        return ''
+    try:
+        return value.strip().encode('idna').decode('ascii').lower()
+    except UnicodeError:
+        return ''
+
+
 def verify_turnstile():
     site_key = current_app.config['TURNSTILE_SITE_KEY']
     secret = current_app.config['TURNSTILE_SECRET_KEY']
     if not site_key and not secret:
         return False, None
-    if not site_key or not secret:
+    expected = normalize_hostname(current_app.config['TURNSTILE_HOSTNAME'])
+    if not site_key or not secret or not expected:
+        current_app.logger.warning('Turnstile configuration incomplete.')
         return False, ('Защита формы не настроена. Свяжитесь с нами по телефону.', 503)
     token = request.form.get('cf-turnstile-response', '')
     if not token or len(token) > 2048:
@@ -30,8 +41,10 @@ def verify_turnstile():
     if not isinstance(result, dict):
         return False, ('Проверка защиты временно недоступна. Попробуйте позже.', 503)
     if result.get('success') is not True or result.get('action') != 'contact':
+        current_app.logger.warning('Turnstile rejected verification: success=%s action_matches=%s',
+                                   result.get('success') is True, result.get('action') == 'contact')
         return False, ('Проверка защиты не пройдена. Повторите попытку.', 400)
-    expected = current_app.config['TURNSTILE_HOSTNAME'].lower()
-    if expected and result.get('hostname', '').lower() != expected:
+    if normalize_hostname(result.get('hostname')) != expected:
+        current_app.logger.warning('Turnstile frontend hostname does not match TURNSTILE_HOSTNAME.')
         return False, ('Проверка защиты не пройдена. Повторите попытку.', 400)
     return True, None

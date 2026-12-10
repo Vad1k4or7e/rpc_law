@@ -121,15 +121,17 @@ The [DB-IP City Lite database](https://db-ip.com/db/download/ip-to-city-lite) is
 
 ### Cloudflare Turnstile
 
-Create a widget for your domain in Cloudflare and set its keys locally in `.env`:
+Use the existing Cloudflare widget and configure its secret locally in the ignored `.env`:
 
 ```dotenv
-TURNSTILE_SITE_KEY=your-public-site-key
+TURNSTILE_SITE_KEY=0x4AAAAAAGnMo5vUbdnhLI-O
 TURNSTILE_SECRET_KEY=your-secret-key
-TURNSTILE_HOSTNAME=your-domain.example
+TURNSTILE_HOSTNAME=xn----7sbg7asdede.xn--p1ai
 ```
 
-With no keys, Turnstile is disabled. With both keys, the widget appears and every valid form submission must pass server-side Siteverify, including the `contact` action and configured hostname. The secret never goes into HTML. A partial configuration or provider outage rejects the submission with a retry message; it does not bypass the check. Failed verification saves no enquiry and sends no notifications. The widget resets after submission because verification tokens are single-use. For local tests, use Cloudflare's documented test keys and the matching hostname configuration.
+With no keys, Turnstile is disabled. With both keys, verification starts when the visitor submits the form. The browser waits for a fresh token before posting the enquiry, and every valid form submission must pass server-side Siteverify, including the `contact` action and configured hostname. The secret never goes into HTML. A partial configuration or provider outage rejects the submission with a retry message; it does not bypass the check. Failed verification saves no enquiry and sends no notifications. The widget resets after each attempt because verification tokens are single-use. Client verification failures display a retry message and the provider error code when available. For local tests, use Cloudflare's documented test keys and the matching hostname configuration.
+
+The hostname is mandatory when keys are configured. Unicode domain names are normalized to ASCII IDNA before comparison. Use the exact frontend hostname for each deployment; production must not allow localhost or 127.0.0.1. Never commit the secret. Validate deployment with a fresh browser token, then confirm that replaying it is rejected; mocked tests do not establish live end-to-end validation.
 
 The privacy policy explains the technical data retained for spam protection. Technical request details remain private.
 
